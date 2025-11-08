@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Sentiment Analysis</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    </head>
+    <body>
+        <div class = "container">
+            <h1> Dual Sentiment Analysis</h1>
+            <form method = "POST">
+                <textarea name = "text" placeholder = "Enter text to analyze!" required>{{user_input}}</textarea>
+                <button type = "submit">Analyze</button>
+            </form>
+            {% if vader_sentiment %}
+            <div class = "result">
+                <h2>Results</h2>
+                <p><b>VADER Model:</b>{{ vader_sentiment }} (Score: {{vader_score}})</p>
+                <p><b>ML Model: </b>b> {{ml_sentiment}}</b></p>
+            </div>
+            {% endif %}
+        </div>
+    </body>
+</html>
